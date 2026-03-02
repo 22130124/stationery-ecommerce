@@ -4,415 +4,395 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  padding: 12px 40px;
+  gap: 20px;
   position: sticky;
   top: 0;
   z-index: 1000;
+  background: #0663cd;
+  padding: 12px 40px;
+  border-bottom: 1px solid #eaeaea;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  font-family: "Inter", sans-serif;
-  gap: 20px;
-}
+  color: #ffffff;
+  max-height: 80px;
 
-.logo {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #007bff;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.logo:hover {
-  color: #0056b3;
-}
-
-/* Danh mục */
-.categoryMenu {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  color: #333;
-  padding: 8px 16px;
-  border-radius: 8px;
-  transition: background 0.3s ease;
-  position: relative;
-
-  &:hover {
-    background: #f8f9fa;
-  }
-
-  svg {
-    font-size: 20px;
-  }
-}
-
-.megaDropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  background: #fff;
-  min-width: 280px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  padding: 16px 0;
-  animation: fadeIn 0.2s ease;
-  font-weight: 400;
-}
-
-/* Search box */
-.searchBox {
-  flex: 1;
-  max-width: 600px;
-  position: relative;
-
-  input {
-    width: 100%;
-    padding: 12px 50px 12px 20px;
-    border: 1px solid #ddd;
-    border-radius: 30px;
-    font-size: 15px;
-    transition: all 0.3s ease;
-
-    &:focus {
-      border-color: #007bff;
-      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-      outline: none;
-    }
-  }
-
-  .searchButton {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    background: #007bff;
-    color: #fff;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
+  .logoLink {
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: background 0.3s ease;
 
-    &:hover {
-      background: #0056b3;
+    .logo {
+      max-height: 65px;
+      width: auto;
+      object-fit: contain;
     }
   }
-}
 
-/* Menu items chung */
-.menuItem {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  color: #444;
-  font-size: 13px;
-  padding: 8px 12px;
-  text-decoration: none;
-  transition: color 0.3s ease;
-
-  svg {
-    font-size: 22px;
-  }
-
-  &:hover {
-    color: #007bff;
-  }
-}
-
-/* Category list */
-.categoryList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.categoryItem {
-  position: relative;
-  padding: 10px 20px;
-  transition: background 0.3s ease;
-
-  .categoryLink {
-    text-decoration: none;
-    color: #333;
+  /* Danh mục */
+  .categoryMenu {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    width: 100%;
-  }
-
-  .hasChildren {
-    font-weight: 600;
-  }
-
-  .arrow {
-    font-size: 12px;
-    transition: transform 0.2s ease;
-  }
-
-  &:hover {
-    background: #f8f9fa;
-    color: #007bff;
-
-    > .categoryLink {
-      color: #007bff;
-    }
-
-    > .submenu {
-      display: block;
-    }
-
-    .arrow {
-      transform: rotate(90deg);
-    }
-  }
-}
-
-.cartIconWrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.cartBadge {
-  position: absolute;
-  top: -6px;
-  right: -10px;
-  background-color: #ff424e;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 50%;
-  min-width: 18px;
-  text-align: center;
-}
-
-.submenu {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  background: #fff;
-  min-width: 240px;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  padding: 12px 0;
-  display: none;
-}
-
-/* Dropdown */
-.dropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  background: #fff;
-  min-width: 280px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  padding: 20px;
-  text-align: center;
-  animation: fadeIn 0.2s ease;
-
-  .emptyIcon {
-    font-size: 40px;
-    color: #ddd;
-    margin-bottom: 12px;
-  }
-
-  p {
-    color: #666;
-    margin-bottom: 16px;
-  }
-
-  button {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    background: #007bff;
-    color: #fff;
-    cursor: pointer;
-    margin-bottom: 8px;
-    transition: background 0.3s ease;
-
-    &:hover {
-      background: #0056b3;
-    }
-  }
-
-  .actions {
-    display: flex;
-    flex-direction: column;
     gap: 8px;
-  }
-
-  a {
-    display: block;
-    padding: 10px;
-    background: #007bff;
-    color: #fff;
-    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 8px 16px;
     border-radius: 8px;
     transition: background 0.3s ease;
+    position: relative;
 
-    &:hover {
-      background: #0056b3;
+    .megaDropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      min-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      padding: 20px 0 10px 0;
+      animation: fadeIn 0.2s ease;
+      font-weight: 400;
+
+      .categoryList {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        .categoryItem {
+          position: relative;
+          padding: 10px 20px;
+          transition: background 0.3s ease;
+
+          .categoryLink {
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+          }
+
+          .hasChildren {
+            font-weight: 600;
+          }
+
+          .arrow {
+            font-size: 12px;
+            transition: transform 0.2s ease;
+          }
+
+          &:hover {
+            background: #f8f9fa;
+            color: #007bff;
+
+            > .categoryLink {
+              color: #007bff;
+            }
+
+            > .submenu {
+              display: block;
+            }
+
+            .arrow {
+              transform: rotate(90deg);
+            }
+          }
+        }
+      }
+
+      /* Category */
+      .submenu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        background: #fff;
+        min-width: 240px;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        padding: 12px 0;
+        display: none;
+      }
+    }
+    //
+    //&:hover {
+    //  background: #f8f9fa;
+    //}
+
+    svg {
+      font-size: 20px;
+    }
+  }
+
+  /* Search box */
+  .searchBox {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+
+    input {
+      width: 100%;
+      padding: 12px 50px 12px 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      color: #333;
+      font-size: 15px;
+      transition: all 0.3s ease;
+
+      &:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        outline: none;
+      }
     }
 
-    &:last-child {
-      background: #28a745;
+    .searchButton {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #0663cd;
+      color: #fff;
+      border: none;
+      width: 35px;
+      height: 35px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
 
       &:hover {
-        background: #218838;
+        background: #0056b3;
       }
     }
   }
-}
 
-/* User dropdown riêng */
-.userDropdown {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  width: 280px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  padding: 0;
-  overflow: hidden;
-  animation: fadeIn 0.2s ease;
-}
+  .rightIcons {
+    display: flex;
+    gap: 5px;
 
-/* Header user */
-.userInfo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border-bottom: 1px solid #eee;
-  background: #f8f9fa;
+    /* Menu items chung */
+    .menuItem {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      transition: color 0.3s ease;
 
-  strong {
-    font-size: 14px;
-    color: #333;
-  }
+      svg {
+        font-size: 22px;
+      }
 
-  span {
-    font-size: 12px;
-    color: #777;
-  }
-}
+      &:hover {
+        color: #007bff;
+      }
+    }
 
-.avatar {
-  font-size: 32px;
-  color: #007bff;
-}
+    /* Cart */
+    .cartIconWrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
 
-/* Menu list */
-.userMenu {
-  list-style: none;
-  margin: 0;
-  padding: 8px 0;
+      .cartBadge {
+        position: absolute;
+        top: -6px;
+        right: -10px;
+        background-color: #ff424e;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 50%;
+        min-width: 18px;
+        text-align: center;
+      }
+    }
 
-  li {
-    padding: 12px 20px;
-    cursor: pointer;
-    font-size: 14px;
-    color: #333;
-    transition: background 0.2s ease;
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: #fff;
+      min-width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      padding: 20px;
+      text-align: center;
+      animation: fadeIn 0.2s ease;
 
-    &:hover {
-      background: #f1f3f5;
+      .emptyIcon {
+        font-size: 40px;
+        color: #ddd;
+        margin-bottom: 12px;
+      }
+
+      p {
+        color: #666;
+        margin-bottom: 16px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #007bff;
+        color: #fff;
+        cursor: pointer;
+        margin-bottom: 8px;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: #0056b3;
+        }
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      a {
+        display: block;
+        padding: 10px;
+        background: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s ease;
+
+        &:hover {
+          background: #0056b3;
+        }
+
+        &:last-child {
+          background: #28a745;
+
+          &:hover {
+            background: #218838;
+          }
+        }
+      }
+    }
+
+    /* User dropdown riêng */
+    .userDropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 280px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+      padding: 0;
+      overflow: hidden;
+      animation: fadeIn 0.2s ease;
+
+      .userInfo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        border-bottom: 1px solid #eee;
+        background: #f8f9fa;
+
+        strong {
+          font-size: 14px;
+          color: #333;
+        }
+
+        span {
+          font-size: 12px;
+          color: #777;
+        }
+      }
+
+      .avatar {
+        font-size: 32px;
+        color: #007bff;
+      }
+
+      .userMenu {
+        list-style: none;
+        margin: 0;
+        padding: 8px 0;
+
+        li {
+          padding: 12px 20px;
+          cursor: pointer;
+          font-size: 14px;
+          color: #333;
+          transition: background 0.2s ease;
+
+          &:hover {
+            background: #f1f3f5;
+          }
+        }
+      }
+
+      .logout {
+        color: #dc3545;
+
+        &:hover {
+          background: rgba(220, 53, 69, 0.1);
+        }
+      }
+
+      .guestActions {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        button {
+          padding: 10px;
+          border-radius: 8px;
+          border: none;
+          cursor: pointer;
+          font-weight: 500;
+          background: #007bff;
+          color: #fff;
+
+          &:hover {
+            background: #0056b3;
+          }
+        }
+
+        .outline {
+          background: transparent;
+          color: #007bff;
+          border: 1px solid #007bff;
+
+          &:hover {
+            background: rgba(0, 123, 255, 0.1);
+          }
+        }
+      }
+    }
+
+    .headerAvatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #ddd;
+    }
+
+    .userEmail {
+      max-width: 140px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 14px;
     }
   }
-}
-
-.headerAvatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.userEmail {
-  max-width: 140px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 14px;
-}
-
-.logout {
-  color: #dc3545;
-
-  &:hover {
-    background: rgba(220, 53, 69, 0.1);
-  }
-}
-
-/* Guest */
-.guestActions {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  button {
-    padding: 10px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    font-weight: 500;
-    background: #007bff;
-    color: #fff;
-
-    &:hover {
-      background: #0056b3;
-    }
-  }
-
-  .outline {
-    background: transparent;
-    color: #007bff;
-    border: 1px solid #007bff;
-
-    &:hover {
-      background: rgba(0, 123, 255, 0.1);
-    }
-  }
-}
-
-.userPreview {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 170px;
-}
-
-.headerAvatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid #ddd;
-}
-
-.email {
-  font-size: 13px;
-  color: #333;
-  max-width: 120px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 @keyframes fadeIn {
@@ -438,13 +418,6 @@
     width: 100%;
     margin-top: 12px;
   }
-}
-
-.userTrigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
 }
 
 @media (max-width: 768px) {

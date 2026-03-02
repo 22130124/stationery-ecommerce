@@ -1,5 +1,5 @@
 import styles from './Header.module.scss'
-import {FaBars, FaBell, FaShoppingCart, FaUser, FaBoxOpen, FaSearch} from 'react-icons/fa'
+import {FaBars, FaBell, FaShoppingCart, FaUser, FaBoxOpen, FaSearch, FaSignInAlt, FaUserPlus} from 'react-icons/fa'
 import {IoIosArrowForward} from 'react-icons/io'
 import {getActiveCategories} from '../../api/categoryApi'
 import {Link, useNavigate} from 'react-router-dom'
@@ -112,7 +112,9 @@ const Header = () => {
     return (
         <header className={styles.header}>
             {/* Logo - dẫn về trang chủ */}
-            <Link className={styles.logo} to='/'>Văn Phòng Phẩm</Link>
+            <Link className={styles.logoLink} to='/'>
+                <img src="/brand_logo.png" alt="logo" className={styles.logo}/>
+            </Link>
 
             {/* Danh mục sản phẩm */}
             <div
@@ -147,94 +149,99 @@ const Header = () => {
                 </button>
             </div>
 
-
-            {/* Thông báo */}
-            <div
-                className={styles.menuItem}
-                onMouseEnter={() => handleMouseEnter('notification')}
-                onMouseLeave={handleMouseLeave}
-            >
-                <FaBell/>
-                <span>Thông báo</span>
-                {hoveredMenu === 'notification' && (
-                    <div className={styles.dropdown}>
-                        <FaBoxOpen className={styles.emptyIcon}/>
-                        {isLoggedIn ? (
-                            <p>Chưa có thông báo mới</p>
-                        ) : (
-                            <>
-                                <p>Vui lòng đăng nhập để xem thông báo</p>
-                                <div className={styles.actions}>
-                                    <Link to='/login'>Đăng nhập</Link>
-                                    <Link to='/signup'>Đăng ký</Link>
-                                </div>
-                            </>
-                        )}
-                    </div>
-                )}
-            </div>
-
-            {/* Giỏ hàng */}
-            <Link className={styles.menuItem} to='/shopping-cart'>
-                <div className={styles.cartIconWrapper}>
-                    <FaShoppingCart/>
-                    <span className={styles.cartBadge}>{cartQuantity}</span>
-                </div>
-                <span>Giỏ hàng</span>
-            </Link>
-
-            {/* Tài khoản */}
-            <div
-                className={styles.menuItem}
-                onMouseEnter={() => handleMouseEnter('user')}
-                onMouseLeave={handleMouseLeave}
-            >
-                {isLoggedIn && user ? (
-                    <>
-                        <img
-                            src={user.avatarUrl || '/default-avatar.png'}
-                            alt="avatar"
-                            className={styles.headerAvatar}
-                        />
-                        <span className={styles.userEmail}>{shortenEmail(email)}</span>
-                    </>
-                ) : (
-                    <>
-                        <FaUser/>
-                        <span>Tài khoản</span>
-                    </>
-                )}
-
-                {hoveredMenu === 'user' && (
-                    <div className={styles.userDropdown}>
-                        {isLoggedIn ? (
-                            <>
-                                <div className={styles.userInfo}>
-                                    <FaUser className={styles.avatar}/>
-                                    <div>
-                                        <strong>Tài khoản của bạn</strong>
-                                        <span> Xem & quản lý</span>
+            <div className={styles.rightIcons}>
+                {/* Thông báo */}
+                <div
+                    className={styles.menuItem}
+                    onMouseEnter={() => handleMouseEnter('notification')}
+                    onMouseLeave={handleMouseLeave}
+                >
+                    <FaBell/>
+                    <span>Thông báo</span>
+                    {hoveredMenu === 'notification' && (
+                        <div className={styles.dropdown}>
+                            <FaBoxOpen className={styles.emptyIcon}/>
+                            {isLoggedIn ? (
+                                <p>Chưa có thông báo mới</p>
+                            ) : (
+                                <>
+                                    <p>Vui lòng đăng nhập để xem thông báo</p>
+                                    <div className={styles.actions}>
+                                        <Link to='/login'>Đăng nhập</Link>
+                                        <Link to='/signup'>Đăng ký</Link>
                                     </div>
-                                </div>
+                                </>
+                            )}
+                        </div>
+                    )}
+                </div>
 
-                                <ul className={styles.userMenu}>
-                                    <li onClick={() => navigate('/profile')}>Hồ sơ cá nhân</li>
-                                    <li onClick={() => navigate('/order-history')}>Đơn hàng của tôi</li>
-                                    <li className={styles.logout} onClick={handleLogout}>
-                                        Đăng xuất
-                                    </li>
-                                </ul>
-                            </>
-                        ) : (
-                            <div className={styles.guestActions}>
-                                <button onClick={() => navigate('/login')}>Đăng nhập</button>
-                                <button className={styles.outline} onClick={() => navigate('/signup')}>
-                                    Đăng ký
-                                </button>
-                            </div>
-                        )}
+                {/* Giỏ hàng */}
+                <Link className={styles.menuItem} to='/shopping-cart'>
+                    <div className={styles.cartIconWrapper}>
+                        <FaShoppingCart/>
+                        <span className={styles.cartBadge}>{cartQuantity}</span>
                     </div>
-                )}
+                    <span>Giỏ hàng</span>
+                </Link>
+
+                {/* Tài khoản */}
+                <div
+                    className={styles.menuItem}
+                    onMouseEnter={() => handleMouseEnter('user')}
+                    onMouseLeave={handleMouseLeave}
+                >
+                    {isLoggedIn && user ? (
+                        <>
+                            <img
+                                src={user.avatarUrl || '/default-avatar.png'}
+                                alt="avatar"
+                                className={styles.headerAvatar}
+                            />
+                            <span className={styles.userEmail}>{shortenEmail(email)}</span>
+                        </>
+                    ) : (
+                        <>
+                            <FaUser/>
+                            <span>Tài khoản</span>
+                        </>
+                    )}
+
+                    {hoveredMenu === 'user' && (
+                        <div className={styles.userDropdown}>
+                            {isLoggedIn ? (
+                                <>
+                                    <div className={styles.userInfo}>
+                                        <FaUser className={styles.avatar}/>
+                                        <div>
+                                            <strong>Tài khoản của bạn</strong>
+                                            <span> Xem & quản lý</span>
+                                        </div>
+                                    </div>
+
+                                    <ul className={styles.userMenu}>
+                                        <li onClick={() => navigate('/profile')}>Hồ sơ cá nhân</li>
+                                        <li onClick={() => navigate('/order-history')}>Đơn hàng của tôi</li>
+                                        <li className={styles.logout} onClick={handleLogout}>
+                                            Đăng xuất
+                                        </li>
+                                    </ul>
+                                </>
+                            ) : (
+                                <div className={styles.guestActions}>
+                                    <button onClick={() => navigate('/login')}>
+                                        <FaSignInAlt />
+                                        Đăng nhập
+                                    </button>
+                                    <button className={styles.outline} onClick={() => navigate('/signup')}>
+                                        <FaUserPlus />
+                                        Đăng ký
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
         </header>
     )
