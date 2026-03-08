@@ -21,7 +21,7 @@ const AuthForm = ({ formType, title, buttonText, onSubmit, isSubmitting}) => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        if (formType === 'signup' && password !== confirmPassword) {
+        if (formType === 'register' && password !== confirmPassword) {
             onSubmit({ error: 'Mật khẩu không khớp' })
             return
         }
@@ -83,7 +83,7 @@ const AuthForm = ({ formType, title, buttonText, onSubmit, isSubmitting}) => {
 
     // Hàm xử lý chuyển đổi giữa 2 trang login và signup
     const handleSwitchPage = () => {
-        const nextPage = formType === 'signup' ? 'login' : 'signup'
+        const nextPage = formType === 'register' ? 'login' : 'register'
         const searchParams = new URLSearchParams(location.search)
         const redirectPath = searchParams.get('redirect')
 
@@ -126,7 +126,7 @@ const AuthForm = ({ formType, title, buttonText, onSubmit, isSubmitting}) => {
                     </div>
 
                     {/* Input Confirm Password (chỉ hiển thị khi đăng ký) */}
-                    {formType === 'signup' && (
+                    {formType === 'register' && (
                         <div className={styles.inputGroup}>
                             <FaLock className={styles.inputIcon} />
                             <input

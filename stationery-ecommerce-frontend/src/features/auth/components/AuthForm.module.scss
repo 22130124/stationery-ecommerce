@@ -1,17 +1,12 @@
 @import '../../../styles/variables';
 
 .authCard {
-  background: $card-background;
-  padding: 36px 32px;
-  border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-  animation: fadeUp 0.4s ease;
+  background: none;
+  box-shadow: none;
+  padding: 0;
 
   h2 {
-    margin-bottom: 28px;
+    margin-top: 25px;
     color: $text-color;
     font-size: 1.8rem;
     font-weight: 600;
@@ -81,29 +76,42 @@
   gap: 8px;
 }
 
-.submitBtn,
-.switchBtn {
-  background: linear-gradient(135deg, $primary-color, darken($primary-color, 8%));
-  color: $white-color;
+.submitBtn, .switchBtn {
+  width: 100%;
+  padding: 12px 0;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  }
+  border: none;
+  border-radius: 30px;
 
-  &:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
+  background: linear-gradient(135deg, #5fa8ff, #3b78e7);
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 6px 18px rgba(59,120,231,0.35);
 }
 
-.switchBtn {
-  margin-top: 18px;
+.submitBtn:hover, .switchBtn:hover {
+  transform: translateY(-2px);
+
+  background: linear-gradient(135deg, #4f9cff, #2f6fe0);
+
+  box-shadow: 0 10px 25px rgba(59,120,231,0.45);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+
+  box-shadow: 0 4px 12px rgba(59,120,231,0.35);
 }
 
 .googleBtnContainer {
+  margin: 15px 0;
   display: flex;
   justify-content: center;
 }
@@ -131,9 +139,8 @@
 
 .forgotLink {
   display: block;
-  margin-top: 10px;
+  margin: 25px 0;
   text-align: right;
-  font-size: 13px;
   color: $primary-color;
   text-decoration: none;
 

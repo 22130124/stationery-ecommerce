@@ -1,31 +1,56 @@
-.loginContainer {
-  position: relative;
+.loginWrapper {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+
+  background: linear-gradient(135deg, #b0d0ff, #296ad3);
+  padding: 40px;
 }
 
-.formContainer {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 420px;
-  padding: 2rem;
-  background: rgba(239, 160, 160, 0.15);
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.loginCard {
+  display: flex;
+  width: 1000px;
+  height: 560px;
+
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
 }
 
-/* Responsive cho mobile */
-@media (max-width: 480px) {
-  .formContainer {
-    margin: 1rem;
-    padding: 1.5rem;
-  }
+.leftPanel {
+  flex: 1;
+  background: linear-gradient(135deg, #b0d0ff, #296ad3);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: white;
+  padding: 40px;
+  text-align: center;
+}
+
+.leftPanel h2 {
+  margin-top: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.illustration {
+  width: 280px;
+}
+
+.rightPanel {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px;
 }

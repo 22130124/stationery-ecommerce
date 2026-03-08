@@ -78,21 +78,32 @@ const LoginPage = () => {
     }
 
     return (
-        <div
-            className={styles.loginContainer}
-            style={{ backgroundImage: `url(${authBanner})` }}
-        >
-            <div className={styles.backgroundOverlay}></div>
+        <div className={styles.loginWrapper}>
+            <div className={styles.loginCard}>
 
-            <div className={styles.formContainer}>
-                <AuthForm
-                    formType="login"
-                    title="ĐĂNG NHẬP"
-                    buttonText="Đăng nhập"
-                    onSubmit={handleSubmit}
-                    message={message}
-                    isSubmitting={isSubmitting}
-                />
+                {/* LEFT PANEL */}
+                <div className={styles.leftPanel}>
+                    <img
+                        src={authBanner}
+                        alt="learning"
+                        className={styles.illustration}
+                    />
+
+                    <h2>Unlock Your <br/> Learning Journey</h2>
+                </div>
+
+                {/* RIGHT PANEL */}
+                <div className={styles.rightPanel}>
+                    <AuthForm
+                        formType="login"
+                        title="Chào mừng đến với KStationery!"
+                        buttonText="Đăng nhập"
+                        onSubmit={handleSubmit}
+                        message={message}
+                        isSubmitting={isSubmitting}
+                    />
+                </div>
+
             </div>
         </div>
     )

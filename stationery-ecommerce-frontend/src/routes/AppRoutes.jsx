@@ -32,7 +32,7 @@ const AppRoutes = () => {
         <Routes>
             {/* Routes công khai */}
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/register" element={<SignUpPage />} />
             <Route path="/verify" element={<VerifyPage />} />
             <Route path="/notify" element={<NotifyPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
