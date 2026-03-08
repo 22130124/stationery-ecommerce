@@ -175,6 +175,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       padding: 8px 12px;
       cursor: pointer;
@@ -183,12 +184,16 @@
       text-decoration: none;
       transition: color 0.3s ease;
 
+      .menuItemIcon {
+        transition: transform 0.3s ease;
+      }
+
       svg {
         font-size: 22px;
       }
 
-      &:hover {
-        color: #007bff;
+      &:hover > .menuItemIcon {
+        transform: scale(1.3);
       }
     }
 

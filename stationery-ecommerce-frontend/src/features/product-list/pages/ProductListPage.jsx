@@ -17,6 +17,8 @@ import styles from "./ProductListPage.module.scss";
 import {getActiveCategories} from "../../../api/categoryApi";
 import {getProductsByCategory, getProductsByCategoryAndPagination} from "../../../api/productApi";
 import {searchProducts} from "../../../api/searchApi";
+import toast from "react-hot-toast";
+import {addToCart} from "../../../redux/slices/cartSlice";
 
 const ProductListPage = () => {
     const [searchParams, setSearchParams] = useSearchParams()
@@ -28,7 +30,7 @@ const ProductListPage = () => {
     const searchParam = searchParams.get("search");
     const [totalPages, setTotalPages] = useState(1);
     const [totalItems, setTotalItems] = useState(0);
-    const PRODUCTS_PER_PAGE = 12;
+    const PRODUCTS_PER_PAGE = 25;
 
     // Fetch categories và thêm các param cần thiết trên url (nếu thiếu)
     useEffect(() => {
@@ -98,42 +100,44 @@ const ProductListPage = () => {
     };
 
     return (
-        <div className={styles.container}>
-            <div className={styles.pageLayout}>
-                {/* Sidebar */}
-                <div className={styles.sidebar}>
-                    <Sidebar categories={categories}/>
-                </div>
-
-                {/* Main Content */}
-                <main className={styles.mainContent}>
-                    <div className={styles.controls}>
-                        <div className={styles.resultInfo}>
-                            Hiển thị {(pageParam - 1) * PRODUCTS_PER_PAGE + 1} – {Math.min(pageParam * PRODUCTS_PER_PAGE, totalItems)} trong tổng {totalItems} sản phẩm
-                        </div>
+        <div className={styles.pageWrapper}>
+            <div className={styles.container}>
+                <div className={styles.pageLayout}>
+                    {/* Sidebar */}
+                    <div className={styles.sidebar}>
+                        <Sidebar categories={categories}/>
                     </div>
 
-                    {products && products.length === 0 ? (
-                        <div className={styles.noProducts}>
-                            <p>Không tìm thấy sản phẩm</p>
+                    {/* Main Content */}
+                    <main className={styles.mainContent}>
+                        <div className={styles.controls}>
+                            <div className={styles.resultInfo}>
+                                Hiển thị {(pageParam - 1) * PRODUCTS_PER_PAGE + 1} – {Math.min(pageParam * PRODUCTS_PER_PAGE, totalItems)} trong tổng {totalItems} sản phẩm
+                            </div>
                         </div>
-                    ) : (
-                        <div className={styles.productGrid}>
-                            {products.map((product) => (
-                                <ProductCard
-                                    key={product.id}
-                                    product={product}
-                                />
-                            ))}
-                        </div>
-                    )}
 
-                    <Pagination
-                        currentPage={pageParam}
-                        totalPages={totalPages}
-                        onPageChange={handlePageChange}
-                    />
-                </main>
+                        {products && products.length === 0 ? (
+                            <div className={styles.noProducts}>
+                                <p>Không tìm thấy sản phẩm</p>
+                            </div>
+                        ) : (
+                            <div className={styles.productGrid}>
+                                {products.map((product) => (
+                                    <ProductCard
+                                        key={product.id}
+                                        product={product}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        <Pagination
+                            currentPage={pageParam}
+                            totalPages={totalPages}
+                            onPageChange={handlePageChange}
+                        />
+                    </main>
+                </div>
             </div>
         </div>
     );

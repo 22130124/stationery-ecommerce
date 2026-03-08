@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react'
 import {getProfile} from "../../api/profileApi";
 import {useDispatch, useSelector} from "react-redux";
 import {logout} from "../../redux/slices/authSlice";
+import clsx from "clsx";
 
 const Header = () => {
     const [hoveredMenu, setHoveredMenu] = useState(null)
@@ -156,7 +157,7 @@ const Header = () => {
                     onMouseEnter={() => handleMouseEnter('notification')}
                     onMouseLeave={handleMouseLeave}
                 >
-                    <FaBell/>
+                    <div className={styles.menuItemIcon}><FaBell/></div>
                     <span>Thông báo</span>
                     {hoveredMenu === 'notification' && (
                         <div className={styles.dropdown}>
@@ -178,7 +179,7 @@ const Header = () => {
 
                 {/* Giỏ hàng */}
                 <Link className={styles.menuItem} to='/shopping-cart'>
-                    <div className={styles.cartIconWrapper}>
+                    <div className={clsx(styles.cartIconWrapper, styles.menuItemIcon)}>
                         <FaShoppingCart/>
                         <span className={styles.cartBadge}>{cartQuantity}</span>
                     </div>
