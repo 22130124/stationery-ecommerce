@@ -136,6 +136,9 @@ const ProductDetailsPage = () => {
 
     return (
         <div className={styles.productDetailsPage}>
+            <div className={styles.breadcrumb}>
+                Trang chủ / {product.category?.name} / {product.name}
+            </div>
             <div className={styles.mainContent}>
                 {/* Hình ảnh */}
                 <div className={styles.imageSection}>
