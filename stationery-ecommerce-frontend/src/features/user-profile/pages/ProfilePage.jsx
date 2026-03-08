@@ -5,10 +5,17 @@ import {token} from '../../../utils/token'
 import defaultAvatar from '../assets/default-avatar.png';
 import {deleteImage, uploadAvatar} from "../../../api/uploadApi";
 import toast from "react-hot-toast";
-import {FaEdit, FaCamera} from "react-icons/fa";
+import {FaEdit, FaCamera, FaMapMarkerAlt, FaPhone, FaUser, FaEnvelope} from "react-icons/fa";
 import { Spin } from 'antd';
+import {useNavigate} from "react-router-dom";
+import clsx from "clsx";
+import {logout} from "../../../redux/slices/authSlice";
+import {useDispatch} from "react-redux";
 
 export default function ProfilePage() {
+    const navigate =  useNavigate();
+    const dispatch = useDispatch();
+
     const [profile, setProfile] = useState({
         fullName: "",
         phone: "",
@@ -17,6 +24,13 @@ export default function ProfilePage() {
     })
     const [editing, setEditing] = useState(false)
     const [isUploading, setIsUploading] = useState(false)
+
+    const sidebarItems = [
+        {label: 'Hồ sơ cá nhân', path: '/profile'},
+        {label: 'Lịch sử đơn hàng', path: '/order-history'},
+    ]
+
+    const selectedSidebarItemIndex = 0
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -119,90 +133,147 @@ export default function ProfilePage() {
         }
     }
 
+    const handleLogout = () => {
+        localStorage.removeItem('token')
+        dispatch(logout())
+        navigate('/login')
+    }
+
     return (
         <div className={styles.container}>
-            <h1 className={styles.title}>Hồ sơ cá nhân</h1>
+            <div className={styles.layout}>
 
-            <div className={styles.card}>
-                <div className={styles.avatarWrapper}>
-                    <div className={styles.avatarSection}>
-                        <img src={profile.avatarUrl} alt="Avatar" className={styles.avatar} />
-                        {isUploading && (
-                            <div className={styles.overlay}>
-                                <Spin size="large" />
+                {/* SIDEBAR */}
+                <aside className={styles.sidebar}>
+                    {sidebarItems.length > 0 && sidebarItems.map((item, i) => {
+                        return (
+                            <div className={clsx(styles.menuItem, selectedSidebarItemIndex === i ? styles.active : '')}
+                                 onClick={() => navigate(item.path)}
+                            >
+                                {item.label}
                             </div>
-                        )}
-                        <label className={styles.avatarEdit}>
-                            <input type="file" accept="image/*" onChange={handleAvatarChange} />
-                            <FaCamera className={styles.cameraIcon} />
-                        </label>
-                    </div>
-                </div>
+                        )
+                    })}
+                    <div className={styles.menuItem} onClick={handleLogout}>Đăng xuất</div>
+                </aside>
 
-                <div className={styles.infoSection}>
-                    <div className={styles.row}>
-                        <label>Email</label>
-                        <span className={styles.email}>{token.getEmail()}</span>
-                    </div>
+                {/* CONTENT */}
+                <div className={styles.content}>
 
-                    <div className={styles.row}>
-                        <label>Họ và tên <span className={styles.required}>*</span></label>
-                        {editing ? (
-                            <input
-                                type="text"
-                                value={profile.fullName}
-                                placeholder="Nhập họ và tên đầy đủ"
-                                onChange={(e) => setProfile({...profile, fullName: e.target.value})}
-                            />
-                        ) : (
-                            <span>{profile.fullName || 'Chưa cập nhật'}</span>
-                        )}
-                    </div>
+                    <div className={styles.card}>
 
-                    <div className={styles.row}>
-                        <label>Số điện thoại <span className={styles.required}>*</span></label>
-                        {editing ? (
-                            <input
-                                type="text"
-                                value={profile.phone}
-                                placeholder="Nhập số điện thoại"
-                                onChange={(e) => setProfile({...profile, phone: e.target.value})}
-                            />
-                        ) : (
-                            <span>{profile.phone || 'Chưa cập nhật'}</span>
-                        )}
-                    </div>
+                        {/* AVATAR */}
+                        <div className={styles.avatarSection}>
+                            <img src={profile.avatarUrl} alt="avatar" className={styles.avatar} />
 
-                    <div className={styles.row}>
-                        <label>Địa chỉ nhận hàng <span className={styles.required}>*</span></label>
-                        {editing ? (
-                            <textarea
-                                value={profile.address}
-                                placeholder="Nhập địa chỉ chi tiết"
-                                onChange={(e) => setProfile({...profile, address: e.target.value})}
-                                rows={3}
-                            />
-                        ) : (
-                            <span>{profile.address || 'Chưa cập nhật'}</span>
-                        )}
-                    </div>
+                            <label className={styles.cameraBtn}>
+                                <input type="file" accept="image/*" onChange={handleAvatarChange} />
+                                <FaCamera />
+                            </label>
 
-                    <div className={styles.actions}>
-                        {editing ? (
-                            <>
-                                <button className={styles.cancelBtn} onClick={() => setEditing(false)}>
-                                    Hủy
+                            {isUploading && (
+                                <div className={styles.overlay}>
+                                    <Spin />
+                                </div>
+                            )}
+                        </div>
+
+                        <h2 className={styles.name}>{profile.fullName || "Chưa cập nhật"}</h2>
+
+                        {/* EMAIL */}
+                        <div className={styles.field}>
+                            <div className={styles.fieldLeft}>
+                                <FaEnvelope />
+                                <label>Email</label>
+                            </div>
+                            <span>{token.getEmail()}</span>
+                        </div>
+
+                        {/* NAME */}
+                        <div className={styles.field}>
+                            <div className={styles.fieldLeft}>
+                                <FaUser />
+                                <label>Họ và tên</label>
+                            </div>
+
+                            {editing ? (
+                                <input
+                                    value={profile.fullName}
+                                    onChange={(e) =>
+                                        setProfile({...profile, fullName: e.target.value})
+                                    }
+                                />
+                            ) : (
+                                <span>{profile.fullName}</span>
+                            )}
+                        </div>
+
+                        {/* PHONE */}
+                        <div className={styles.field}>
+                            <div className={styles.fieldLeft}>
+                                <FaPhone />
+                                <label>Số điện thoại</label>
+                            </div>
+
+                            {editing ? (
+                                <input
+                                    value={profile.phone}
+                                    onChange={(e) =>
+                                        setProfile({...profile, phone: e.target.value})
+                                    }
+                                />
+                            ) : (
+                                <span>{profile.phone}</span>
+                            )}
+                        </div>
+
+                        {/* ADDRESS */}
+                        <div className={styles.field}>
+                            <div className={styles.fieldLeft}>
+                                <FaMapMarkerAlt />
+                                <label>Địa chỉ</label>
+                            </div>
+
+                            {editing ? (
+                                <textarea
+                                    rows={3}
+                                    value={profile.address}
+                                    onChange={(e) =>
+                                        setProfile({...profile, address: e.target.value})
+                                    }
+                                />
+                            ) : (
+                                <span>{profile.address}</span>
+                            )}
+                        </div>
+
+                        {/* BUTTONS */}
+                        <div className={styles.actions}>
+                            {editing ? (
+                                <>
+                                    <button className={styles.saveBtn} onClick={handleSave}>
+                                        Cập nhật thông tin
+                                    </button>
+
+                                    <button
+                                        className={styles.cancelBtn}
+                                        onClick={() => setEditing(false)}
+                                    >
+                                        Hủy bỏ
+                                    </button>
+                                </>
+                            ) : (
+                                <button
+                                    className={styles.editBtn}
+                                    onClick={() => setEditing(true)}
+                                >
+                                    <FaEdit /> Chỉnh sửa
                                 </button>
-                                <button className={styles.saveBtn} onClick={handleSave}>
-                                    Lưu thay đổi
-                                </button>
-                            </>
-                        ) : (
-                            <button className={styles.editBtn} onClick={() => setEditing(true)}>
-                                <FaEdit /> Chỉnh sửa
-                            </button>
-                        )}
+                            )}
+                        </div>
+
                     </div>
+
                 </div>
             </div>
         </div>
