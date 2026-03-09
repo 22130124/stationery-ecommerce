@@ -7,16 +7,19 @@ import DOMPurify from 'dompurify'
 import toast from "react-hot-toast";
 import {addToCart} from "../../../redux/slices/cartSlice";
 import RecommendedProducts from "../components/RecommendedProducts";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 
 const ProductDetailsPage = () => {
     const {slug} = useParams();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const [product, setProduct] = useState(null);
     const [selectedVariant, setSelectedVariant] = useState(null);
     const [mainImage, setMainImage] = useState('');
     const [quantity, setQuantity] = useState(1);
-    const navigate = useNavigate();
-    const dispatch = useDispatch();
+
+    const isLoggedIn = useSelector(state => state.auth.isLoggedIn);
 
     // Hàm fetch thông tin sản phẩm
     useEffect(() => {
@@ -80,6 +83,13 @@ const ProductDetailsPage = () => {
             return;
         }
 
+        if (!isLoggedIn) {
+            toast.dismissAll();
+            toast('Vui lòng đăng nhập để thao tác mua hàng')
+            navigate('/login')
+            return;
+        }
+
         toast.loading('Đang thêm sản phẩm vào giỏ hàng...', {toasterId: 'loading'})
         const addToCartResult = await dispatch(addToCart({
             productId: product.id,
@@ -103,6 +113,13 @@ const ProductDetailsPage = () => {
     const handleBuyNow = async () => {
         if (selectedVariant.stock === 0) {
             toast.error("Sản phẩm này đã hết hàng, không thể mua");
+            return;
+        }
+
+        if (!isLoggedIn) {
+            toast.dismissAll();
+            toast('Vui lòng đăng nhập để thao tác mua hàng')
+            navigate('/login')
             return;
         }
 

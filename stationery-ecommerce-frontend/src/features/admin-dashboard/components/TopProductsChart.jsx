@@ -7,7 +7,7 @@ import {
 } from 'recharts'
 
 export default function TopProductsChart() {
-    const [range, setRange] = useState("7d");
+    const [range, setRange] = useState("30d");
     const [limit, setLimit] = useState(5);
     const [data, setData] = useState([]);
 

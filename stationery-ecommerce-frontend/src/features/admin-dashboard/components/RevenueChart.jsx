@@ -5,7 +5,7 @@ import DashboardCard from "./DashboardCard";
 import { getRevenue } from "../../../api/dashboardApi";
 
 export default function RevenueChart() {
-    const [range, setRange] = useState("7d");
+    const [range, setRange] = useState("30d");
     const [data, setData] = useState([]);
 
     useEffect(() => {
