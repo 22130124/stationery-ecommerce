@@ -86,7 +86,7 @@ const Header = () => {
     const handleLogout = () => {
         localStorage.removeItem('token')
         dispatch(logout())
-        navigate('/login')
+        navigate('/')
     }
 
     // Hàm xử lý tìm kiếm sản phẩm từ search bar

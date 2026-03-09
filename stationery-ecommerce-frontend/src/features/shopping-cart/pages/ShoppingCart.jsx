@@ -176,6 +176,8 @@ const ShoppingCart = () => {
         if (data) {
             toast.success('Tạo đơn hàng thành công!', { id: toastId });
 
+            await dispatch(getCart())
+
             // Hiển thị modal hỏi thanh toán
             Modal.confirm({
                 title: 'Thanh toán đơn hàng',
