@@ -35,7 +35,7 @@ def recommend():
         return jsonify({"error": "productId is required"}), 400
 
     # trả về các sản phẩm tương tự
-    recommendations_ids = get_similar_products(product_id, embeddings, top_n=5)
+    recommendations_ids = get_similar_products(product_id, embeddings, top_n=8)
     
     return jsonify({
         "productId": product_id,
@@ -93,7 +93,7 @@ def build_weighted_text(p):
     return " ".join(parts)
 
 # Hàm lấy top-N sản phẩm tương tự
-def get_similar_products(product_id, embeddings, top_n=5):
+def get_similar_products(product_id, embeddings, top_n):
     if product_id not in embeddings:
         return []
 

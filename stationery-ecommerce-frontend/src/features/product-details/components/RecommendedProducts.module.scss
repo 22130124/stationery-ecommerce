@@ -9,7 +9,25 @@
 }
 
 .productGrid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.5rem;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+
+  scroll-behavior: smooth;
+}
+
+/* Ẩn scrollbar cho đẹp */
+.productGrid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.productGrid::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+/* mỗi card không bị co lại */
+.productGrid > * {
+  flex: 0 0 auto;
 }
