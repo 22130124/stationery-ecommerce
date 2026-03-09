@@ -169,7 +169,7 @@ const Header = () => {
                                     <p>Vui lòng đăng nhập để xem thông báo</p>
                                     <div className={styles.actions}>
                                         <Link to='/login'>Đăng nhập</Link>
-                                        <Link to='/signup'>Đăng ký</Link>
+                                        <Link to='/register'>Đăng ký</Link>
                                     </div>
                                 </>
                             )}
@@ -234,7 +234,7 @@ const Header = () => {
                                         <FaSignInAlt />
                                         Đăng nhập
                                     </button>
-                                    <button className={styles.outline} onClick={() => navigate('/signup')}>
+                                    <button className={styles.outline} onClick={() => navigate('/register')}>
                                         <FaUserPlus />
                                         Đăng ký
                                     </button>
