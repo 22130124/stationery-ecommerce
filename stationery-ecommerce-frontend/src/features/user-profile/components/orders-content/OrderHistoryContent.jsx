@@ -1,14 +1,14 @@
 import React, {useEffect, useState} from "react";
-import styles from "./OrderHistoryPage.module.scss";
-import {getOrders} from "../../api/orderApi";
-import ShippingStatus from "../../components/order/ShippingStatus";
-import OrderDetailModal from "../admin-order-management/components/OrderDetailModal";
-import PaymentStatus from "../../components/order/PaymentStatus";
-import {pay} from "../../api/paymentApi";
+import styles from "./OrderHistoryContent.module.scss";
+import {getOrders} from "../../../../api/orderApi";
+import ShippingStatus from "../../../../components/order/ShippingStatus";
+import OrderDetailModal from "../../../admin-order-management/components/OrderDetailModal";
+import PaymentStatus from "../../../../components/order/PaymentStatus";
+import {pay} from "../../../../api/paymentApi";
 import {useNavigate} from "react-router-dom";
-import shippingStatus from "../../components/order/ShippingStatus";
+import shippingStatus from "../../../../components/order/ShippingStatus";
 
-const OrderHistoryPage = () => {
+const OrderHistoryContent = () => {
     const [data, setData] = useState([]);
     const [openDetail, setOpenDetail] = useState(false);
     const [selectedOrderCode, setSelectedOrderCode] = useState(null);
@@ -47,14 +47,15 @@ const OrderHistoryPage = () => {
     }
 
     return (
-        <div className={styles.container}>
-            <h2>Lịch sử đơn hàng</h2>
+        <div className={styles.content}>
             {data.length === 0 ? (
                 <p className={styles.empty}>Chưa có đơn hàng nào.</p>
             ) : (
                 <ul className={styles.list}>
                     {data.map((item) => {
                             const order = item.order;
+                            const firstItem = order.orderItems[0];
+                            const extraCount = order.orderItems.length - 1;
                             return (
                                 <li key={order.code} className={styles.card}>
                                     <div className={styles.header}>
@@ -62,6 +63,30 @@ const OrderHistoryPage = () => {
 
                                         <div className={styles.orderStatusBadges}>
                                             <ShippingStatus status={order.shippingStatus}/>
+                                        </div>
+                                    </div>
+
+                                    <div className={styles.productPreview}>
+                                        <img
+                                            src={firstItem.product.defaultImage?.url}
+                                            alt={firstItem.product.name}
+                                            className={styles.productImage}
+                                        />
+
+                                        <div className={styles.productInfo}>
+                                            <div className={styles.productName}>
+                                                {firstItem.product.name}
+                                            </div>
+
+                                            <div className={styles.productMeta}>
+                                                x{firstItem.quantity}
+                                            </div>
+
+                                            {extraCount > 0 && (
+                                                <div className={styles.moreItems}>
+                                                    +{extraCount} sản phẩm khác
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
 
@@ -122,4 +147,4 @@ const OrderHistoryPage = () => {
     );
 };
 
-export default OrderHistoryPage;
+export default OrderHistoryContent;

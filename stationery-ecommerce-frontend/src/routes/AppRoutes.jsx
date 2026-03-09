@@ -12,8 +12,8 @@ import VerifyPage from "../features/auth/pages/VerifyPage";
 import ProductListPage from "../features/product-list/pages/ProductListPage";
 import ProductDetailsPage from "../features/product-details/pages/ProductDetailsPage";
 import ShoppingCart from "../features/shopping-cart/pages/ShoppingCart";
-import ProfilePage from "../features/user-profile/pages/ProfilePage";
-import OrderHistoryPage from "../features/order-history/OrderHistoryPage";
+import ProfileContent from "../features/user-profile/components/profile-content/ProfileContent";
+import OrderHistoryContent from "../features/user-profile/components/orders-content/OrderHistoryContent";
 import ProductManagementPage from "../features/admin-product-management/pages/ProductManagementPage";
 import OrderManagementPage from "../features/admin-order-management/pages/OrderManagementPage";
 
@@ -26,6 +26,7 @@ import NotifyPage from "../components/notify-page/NotifyPage";
 import {ForgotPasswordPage} from "../features/auth/pages/ForgotPasswordPage";
 import {ResetPasswordPage} from "../features/auth/pages/ResetPasswordPage";
 import Dashboard from "../features/admin-dashboard/pages/DashboardOverview";
+import AccountPage from "../features/user-profile/pages/AccountPage";
 
 const AppRoutes = () => {
     return (
@@ -58,8 +59,11 @@ const AppRoutes = () => {
 
                 <Route element={<RequireUserAuth />}>
                     <Route path="/shopping-cart" element={<ShoppingCart />} />
-                    <Route path="/profile" element={<ProfilePage />} />
-                    <Route path="/order-history" element={<OrderHistoryPage />} />
+                    <Route path="/profile" element={<AccountPage />}>
+                        <Route index element={<ProfileContent />}/>
+                        <Route path="orders" element={<OrderHistoryContent />}/>
+
+                    </Route>
                 </Route>
             </Route>
 

@@ -43,7 +43,7 @@ public class VnPayController {
                     feBaseUrl
                     + "?type=success"
                     + "&message=" + URLEncoder.encode(result.getMessage(), StandardCharsets.UTF_8)
-                    + "&redirect=/order-history"
+                    + "&redirect=/profile/orders"
                     + "&sec=5";
 
             response.sendRedirect(redirectUrl);
@@ -52,7 +52,7 @@ public class VnPayController {
             String redirectUrl =
                     feBaseUrl
                     + "?type=error"
-                    + "&redirect=/order-history"
+                    + "&redirect=/profile/orders"
                     + "&message=" + URLEncoder.encode(result.getMessage(), StandardCharsets.UTF_8);
 
             response.sendRedirect(redirectUrl);

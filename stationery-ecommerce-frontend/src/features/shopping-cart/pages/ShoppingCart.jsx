@@ -185,7 +185,7 @@ const ShoppingCart = () => {
                 onOk: () => {handlePay(data.code)},
                 onCancel: () => {
                     // Xem lịch sử đơn hàng
-                    navigate('/order-history');
+                    navigate('/profile/orders');
                 },
             });
         } else {

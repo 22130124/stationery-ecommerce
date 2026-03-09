@@ -222,7 +222,7 @@ const Header = () => {
 
                                     <ul className={styles.userMenu}>
                                         <li onClick={() => navigate('/profile')}>Hồ sơ cá nhân</li>
-                                        <li onClick={() => navigate('/order-history')}>Đơn hàng của tôi</li>
+                                        <li onClick={() => navigate('/profile/orders')}>Đơn hàng của tôi</li>
                                         <li className={styles.logout} onClick={handleLogout}>
                                             Đăng xuất
                                         </li>
