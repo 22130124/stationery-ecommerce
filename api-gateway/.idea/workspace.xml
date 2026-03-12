@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0663bc27-ac1e-4a12-a555-b135794ac085" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../auth-service/src/main/java/com/tqk/authservice/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../stationery-ecommerce-backend/src/main/java/com/tqk/stationeryecommercebackend/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/CategoryServiceApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/controller/CategoryController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/dto/request/AddUpdateRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/dto/response/CategoryResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/exception/CategoryNotFoundException.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/model/Category.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/repository/CategoryRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/java/com/tqk/categoryservice/service/CategoryService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/src/test/java/com/tqk/categoryservice/ProductServiceApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../category-service/wait-for-it.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/ProductServiceApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/controller/InventoryController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/controller/ProductController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/controller/SearchController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/request/ProductImageRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/request/ProductRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/request/ProductVariantRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/request/UpdateInventoryRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/request/inventory/ReserveRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/ProductImageResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/ProductListResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/ProductResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/ProductVariantColorResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/ProductVariantResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/brand/BrandResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/category/CategoryResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/dto/response/supplier/SupplierResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/exception/ExceptionCode.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/exception/ExceptionResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/inventory/Inventory.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/inventory/StockReservation.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/product/Product.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/product/ProductImage.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/product/ProductVariant.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/model/product/ProductVariantColor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/client/BrandClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/client/CategoryClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/client/OrderClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/client/SupplierClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/inventory/InventoryRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/inventory/StockReservationRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/product/ProductImageRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/product/ProductRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/product/ProductVariantColorRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/repository/product/ProductVariantRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/scheduler/StockReservationScheduler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/service/InventoryService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/service/ProductService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/service/SearchService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/java/com/tqk/productservice/util/TextNormalizeUtil.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/src/test/java/com/tqk/productservice/ProductServiceApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product-service/wait-for-it.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/SupplierServiceApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/controller/BrandController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/controller/SupplierController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/dto/request/AddUpdateBrandRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/dto/request/AddUpdateSupplierRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/dto/response/BrandResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/dto/response/SupplierResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/exception/ExceptionCode.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/exception/ExceptionResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/exception/GlobalExceptionHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/model/Brand.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/model/Supplier.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/repository/BrandRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/repository/SupplierRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/service/BrandService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/java/com/tqk/supplierservice/service/SupplierService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/src/test/java/com/tqk/supplierservice/ProductServiceApplicationTests.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../supplier-service/wait-for-it.sh" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../user-service/.idea/workspace.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3A0tjIxDF7E1qu6FKoNXMZtsnLK" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;deploy-demo&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Projects/stationery-ecommerce/api-gateway/src/main/java/com/tqk/apigateway/product&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Projects\stationery-ecommerce\api-gateway\src\main\java\com\tqk\apigateway\product" />
+      <recent name="D:\Projects\stationery-ecommerce\api-gateway\src\main\java\com\tqk\apigateway\product\services" />
+      <recent name="D:\Projects\stationery-ecommerce\api-gateway\src\main\java\com\tqk\apigateway\product\controllers" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0663bc27-ac1e-4a12-a555-b135794ac085" name="Changes" comment="" />
+      <created>1771741448403</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1771741448403</updated>
+    </task>
+    <servers />
+  </component>
+</project>

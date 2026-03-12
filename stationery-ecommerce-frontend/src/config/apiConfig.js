@@ -18,7 +18,7 @@ export const API_URLS = {
     dashboard: `${API_URL}/dashboard`,
     payment: `${API_URL}/vnpay`,
     ai: `${API_URL}/ai`,
-    recommend: `${API_URL}/recommend`,
+    recommend: `http://localhost:5000/recommend`,
 };
 
 export async function apiFetch(url, options = {}) {

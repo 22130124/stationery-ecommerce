@@ -1,5 +1,7 @@
 Flask
+flask-cors
 gunicorn
 sentence-transformers
 numpy
 requests
+torch --index-url https://download.pytorch.org/whl/cpu

@@ -1,0 +1,25 @@
+package com.tqk.stationeryecommercebackend.repository;
+
+import com.tqk.stationeryecommercebackend.model.Cart;
+import com.tqk.stationeryecommercebackend.model.CartItem;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface CartItemRepository extends JpaRepository<CartItem,Integer> {
+    Optional<CartItem> findByCartIdAndVariantId(Integer id, Integer variantId);
+
+    List<CartItem> findByCartOrderByAddedAtDesc(Cart card);
+
+    @Transactional
+    void deleteByCartAndIdIn(Cart cart, List<Integer> ids);
+
+    @Transactional
+    void deleteByCartAndVariantId(Cart cart, Integer variantId);
+
+    List<CartItem> findByCart(Cart cart);
+
+    void deleteByCartAndVariantIdIn(Cart cart, List<Integer> variantIds);
+}

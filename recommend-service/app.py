@@ -6,11 +6,13 @@ from numpy import dot
 from numpy.linalg import norm
 import threading
 import time
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
 
 # URL của product-service
-PRODUCT_SERVICE_URL = "http://product-service:8080/products"
+PRODUCT_SERVICE_URL = "http://backend:8080/products"
 # Khoảng thời gian để cập nhật embedding
 POLL_INTERVAL = 60  # giây
 # Khởi tạo mô hình embedding

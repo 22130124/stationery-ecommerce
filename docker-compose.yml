@@ -1,39 +1,29 @@
 services:
-  mysql:
-    image: mysql:8
+
+  postgres:
+    image: postgres:16
     ports:
-      - "3307:3306"
+      - "5432:5432"
     environment:
-      MYSQL_ROOT_PASSWORD: "${DB_PASSWORD}"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: ecommerce_db
     volumes:
-      - mysql_data:/var/lib/mysql
-      - ./mysql-init:/docker-entrypoint-initdb.d
-    restart: always
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
       - backend
 
-  api-gateway:
-    build: ./api-gateway
+  backend:
+    build: ./stationery-ecommerce-backend
     ports:
-      - "${API_GATEWAY_HOST_PORT}:8080"
+      - "8080:8080"
+    depends_on:
+      - postgres
     environment:
-      JWT_SECRET: "${JWT_SECRET}" 
-    networks:
-      - backend
-    entrypoint: ["java", "-jar", "app.jar"]
-
-  auth-service:
-    build: ./auth-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${AUTH_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ecommerce_db?options=-c%20timezone=Asia/Ho_Chi_Minh
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
       GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID}"
       JWT_SECRET: "${JWT_SECRET}"
       JWT_EXPIRATION: "${JWT_EXPIRATION}"
@@ -41,133 +31,26 @@ services:
       SPRING_MAIL_PORT: "587"
       SPRING_MAIL_USERNAME: "${MAIL_USERNAME}"
       SPRING_MAIL_PASSWORD: "${MAIL_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  product-service:
-    build: ./product-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${PRODUCT_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  category-service:
-    build: ./category-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${CATEGORY_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  supplier-service:
-    build: ./supplier-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${SUPPLIER_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  upload-service:
-    build: ./upload-service
-    environment:
-      CLOUDINARY_URL: "${CLOUDINARY_URL}"
-    networks:
-      - backend
-    entrypoint: ["java", "-jar", "app.jar"]
-
-  cart-service:
-    build: ./cart-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${CART_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  profile-service:
-    build: ./profile-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${PROFILE_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  order-service:
-    build: ./order-service
-    environment:
-      SPRING_JACKSON_TIME_ZONE: Asia/Ho_Chi_Minh
-      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/${ORDER_DB_NAME}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci"
-      SPRING_DATASOURCE_USERNAME: "${DB_USERNAME}"
-      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
       VNPAY_TMN_CODE: "${VNPAY_TMN_CODE}"
       VNPAY_HASH_SECRET: "${VNPAY_HASH_SECRET}"
       VNPAY_URL: "${VNPAY_URL}"
       VNPAY_RETURN_URL: "${VNPAY_RETURN_URL}"
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - backend
-    entrypoint: ["./wait-for-it.sh", "mysql:3306", "--", "java", "-jar", "app.jar"]
-
-  ai-service:
-    build: ./ai-service
-    environment:
       GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      CLOUDINARY_URL: "${CLOUDINARY_URL}"
     networks:
       - backend
-    entrypoint: ["java", "-jar", "app.jar"]
 
   recommend-service:
     build: ./recommend-service
-    volumes:
-      - ./recommend-service:/app
     ports:
       - "5000:5000"
+    depends_on:
+      - backend
     networks:
       - backend
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5000/recommend/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
 volumes:
-  mysql_data:
+  postgres_data:
 
 networks:
   backend:
